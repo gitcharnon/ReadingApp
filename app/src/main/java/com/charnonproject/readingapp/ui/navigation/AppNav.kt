@@ -15,6 +15,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.charnonproject.readingapp.state.AppStateManager
 import com.charnonproject.readingapp.ui.screen.CategoriesScreen
 import com.charnonproject.readingapp.ui.screen.FeedScreen
 import com.charnonproject.readingapp.ui.screen.LibraryScreen
@@ -22,7 +23,7 @@ import com.charnonproject.readingapp.ui.screen.MeScreen
 import com.charnonproject.readingapp.ui.screen.ReaderScreen
 
 @Composable
-fun AppNav() {
+fun AppNav(manager: AppStateManager) {
     val nav = rememberNavController()
     val items = listOf(Destination.Feed, Destination.Categories, Destination.Library, Destination.Me)
 
@@ -53,7 +54,7 @@ fun AppNav() {
             composable(Destination.Feed.route ) { FeedScreen(nav) }
             composable(Destination.Categories.route) { CategoriesScreen(nav) }
             composable(Destination.Library.route) { LibraryScreen(nav) }
-            composable(Destination.Me.route) { MeScreen() }
+            composable(Destination.Me.route) { MeScreen(manager) }
             composable(
                 Destination.Reader.route,
                 arguments = listOf(navArgument("id"){ type = NavType.StringType })
