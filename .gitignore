@@ -1,0 +1,54 @@
+# ====================================
+# Android build output (ไฟล์ที่ build ใหม่ได้)
+# ====================================
+/build/                 # โฟลเดอร์ build ที่ root
+/app/build/             # โฟลเดอร์ build ของ module app
+.gradle/                # Gradle cache, regenerate ได้
+
+# ====================================
+# Android Studio / IntelliJ IDEA
+# ====================================
+.idea/                  # การตั้งค่า IDE เฉพาะเครื่องเรา
+*.iml                   # ไฟล์ module ของ IntelliJ
+
+# ====================================
+# Local config (ไฟล์เฉพาะเครื่อง)
+# ====================================
+local.properties        # เก็บ path SDK ของ Android → เครื่องแต่ละคนไม่เหมือนกัน
+
+# ====================================
+# Logs & Temporary files
+# ====================================
+*.log                   # ไฟล์ log จากการ run/debug
+*.tmp                   # ไฟล์ temp ชั่วคราว
+
+# ====================================
+# Native / C++ build output
+# ====================================
+.externalNativeBuild/   # output จากการ build native (CMake/NDK)
+.cxx/                   # output C++/NDK
+
+# ====================================
+# Operating system junk files
+# ====================================
+.DS_Store               # ไฟล์ซ่อนของ macOS
+Thumbs.db               # ไฟล์ซ่อนของ Windows Explorer
+
+# ====================================
+# Keystore (กุญแจใช้ sign แอป)
+# ห้ามแชร์ ห้าม push → เก็บไว้เองเท่านั้น
+# ====================================
+*.jks
+*.keystore
+
+# ====================================
+# Captures (screenshot / test record)
+# ====================================
+captures/               # รูป/วิดีโอจาก emulator หรือ test
+
+# ====================================
+# Test / Coverage
+# ====================================
+*.ec                    # execution data จากการรัน test
+coverage/               # ผล coverage test
+*.hprof                 # memory dump เวลาแอป crash
